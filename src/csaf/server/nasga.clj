@@ -142,7 +142,7 @@
                :className (or (class-csaf->nasga cls) (results/display-class cls))
                :caber (when-let [{:game-member-results/keys [weight distance-inches]}
                                  (x/select-any
-                                   [x/ALL :events (x/keypath "caber")]
+                                   [x/ALL :events (x/must (x/keypath "caber"))]
                                    results)]
                         {:lengthFt (/ (float distance-inches) 12)
                          :weightLb (float weight)})
