@@ -12,7 +12,8 @@
        [:csaf/cookie-secret string?]
        [:csaf/documents-path string?]
        [:csaf/token-secret string?]
-       [:csaf/database-url [:re #"^postgresql://.*$"]]])))
+       [:csaf/database-url [:re #"^postgresql://.*$"]]
+       [:csaf/nasga-api-token string?]])))
 
 (defn conf [key]
   (get @config key))
