@@ -5,7 +5,9 @@
    [taoensso.timbre :as timbre]
    [csaf.config :as conf]
    [csaf.server.db :as db]
-   [csaf.server.routes :refer [routes]]))
+   [csaf.server.routes :refer [routes]]
+   ;; just to force loading?
+   [csaf.server.nasga]))
 
 (def config
   {:omni/title "CSAF"
