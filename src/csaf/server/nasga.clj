@@ -197,14 +197,19 @@
                 :body {:classes
                        (game-results-by-class game)}})))
 
-(comment
-  (doseq [[date games] (db/games-history {:year 2026})
+(defn upload-games-query!
+  [q]
+  (doseq [[date games] (db/games-history q)
           [id game] games]
     (prn "UPLOADING " date id (:games/name game))
     (try
       (upload-game! date game)
       (catch clojure.lang.ExceptionInfo ex
-        (prn "Failed to upload" id ex))))
+        (prn "Failed to upload" id ex)))))
+
+(comment
+
+  (upload-games-query! {:year 2026})
 
   (doseq [id (range 16658 16671)]
     (try
